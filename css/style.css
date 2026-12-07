@@ -1,18 +1,7 @@
-/* ==========================================================================
-   Aide aux locataires — styles
-   Flat, sober surfaces (no gradients, no frosted glass): a navy/brass
-   palette closer to a law office than a tech product. Colours are tokens on
-   :root, redefined for dark mode. --glass* names are kept from an earlier,
-   translucent version of this stylesheet but now just mean "card surface".
-   Icons are CSS masks (see "Icons" at the end), so they survive the i18n
-   code replacing element text.
-   ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  /* Couleurs et fond du style A (website/css/site.css), adoptés en novembre 2026 :
-     gris neutres, bleu nuit #1c3c6e, vert de marque #1a9455 à la place du laiton. */
   --bg: #f7f7f5;
 
   --glass: #ffffff;
@@ -25,15 +14,15 @@
 
   --text: #17181a;
   --text-muted: #33353a;
-  --text-soft: #5f6166; /* 5,9:1 sur --bg (WCAG 1.4.3) */
+  --text-soft: #5f6166;
 
   --primary: #1c3c6e;
   --primary-2: #2a5290;
-  --accent: #1a9455;    /* vert de marque : filets, sceaux, liserés seulement */
+  --accent: #1a9455;
   --on-primary: #ffffff;
-  --primary-fill: #1c3c6e;              /* surfaces pleines avec texte blanc : >= 4.5:1 */
+  --primary-fill: #1c3c6e;
   --primary-fill-hover: #2a5290;
-  --grad-1: #1c3c6e; /* filled surfaces carrying white text: keep >= 4.5:1 */
+  --grad-1: #1c3c6e;
   --grad-2: #1c3c6e;
   --tint: rgba(28, 60, 110, 0.07);
   --tint-strong: rgba(28, 60, 110, 0.13);
@@ -45,7 +34,7 @@
   --success: #1a9455;
   --highlight: rgba(26, 148, 85, 0.14);
 
-  --shadow-sm: none; /* aucune ombre au repos (style A) : l'ombre n'apparaît qu'au survol */
+  --shadow-sm: none;
   --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 24px -10px rgba(0, 0, 0, 0.14);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.06), 0 20px 44px -18px rgba(0, 0, 0, 0.18);
 
@@ -78,7 +67,7 @@
     --primary: #9dbcf0;
     --primary-2: #b6cdf4;
     --accent: #3ecf8e;
-    --primary-fill: #2a5290;             /* le --primary sombre (#9dbcf0) est trop clair pour du texte blanc */
+    --primary-fill: #2a5290;
     --primary-fill-hover: #34619f;
     --grad-1: #2a5290;
     --grad-2: #2a5290;
@@ -97,7 +86,6 @@
     --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 30px 64px -20px rgba(0, 0, 0, 0.6);
   }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :root:where([data-theme="dark"]) {
     --bg: #0f1113;
 
@@ -116,7 +104,7 @@
     --primary: #9dbcf0;
     --primary-2: #b6cdf4;
     --accent: #3ecf8e;
-    --primary-fill: #2a5290;             /* le --primary sombre (#9dbcf0) est trop clair pour du texte blanc */
+    --primary-fill: #2a5290;
     --primary-fill-hover: #34619f;
     --grad-1: #2a5290;
     --grad-2: #2a5290;
@@ -135,17 +123,10 @@
     --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 30px 64px -20px rgba(0, 0, 0, 0.6);
   }
 
-
-/* ---------- Base ---------- */
-
 *, *::before, *::after { box-sizing: border-box; }
 
-/* The hidden attribute always wins over component display rules (.btn, .disclaimer, …). */
 [hidden] { display: none !important; }
 
-/* overflow-x must be hidden on html, not just body: iOS Safari can still let the
-   root element pan/rubber-band horizontally otherwise, even with nothing actually
-   overflowing. */
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 
 body {
@@ -168,8 +149,6 @@ h1, h2, h3, h4, legend {
   letter-spacing: -0.025em;
   color: var(--text);
 }
-/* Each non-home view has its own h1 as the page title (only one is ever in the a11y tree,
-   since inactive .view sections are display:none); .hero h1 below overrides this for home. */
 h1, h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.15; margin: 8px 0 12px; }
 h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 14px; }
 
@@ -194,14 +173,11 @@ a { color: var(--primary); }
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
-  /* Percentage transform (not a fixed negative top) so it stays fully off-screen
-     no matter the element's actual rendered height. */
   transform: translateY(-150%);
   transition: transform 0.2s var(--ease);
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* Shared card surface */
 .site-header,
 .cta-card:not(.cta-primary),
 .step,
@@ -216,8 +192,6 @@ a { color: var(--primary); }
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-sm);
 }
-
-/* ---------- Header ---------- */
 
 .site-header {
   position: sticky; top: 0; z-index: 20;
@@ -263,8 +237,6 @@ a { color: var(--primary); }
 html[dir="rtl"] .lang-switcher select { background-position: left 12px center; padding: 8px 16px 8px 36px; }
 .lang-switcher select:hover { border-color: var(--ring); }
 
-/* ---------- Views ---------- */
-
 .view { display: none; padding: 56px 0 96px; }
 .view.active { display: block; animation: fadeIn 0.45s var(--ease); }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -284,8 +256,6 @@ html[dir="rtl"] .lang-switcher select { background-position: left 12px center; p
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 .back-link:hover { color: var(--primary); border-color: var(--primary); }
-
-/* ---------- Home ---------- */
 
 .hero { text-align: center; }
 .hero .lead { margin: 0 auto 40px; max-width: 640px; }
@@ -349,8 +319,6 @@ html[dir="rtl"] .cta-card:hover .cta-arrow { transform: translateX(-4px); }
   margin: 0 auto; max-width: 640px; text-align: center;
   color: var(--text-muted); font-size: 0.92rem; line-height: 1.4;
 }
-
-/* ---------- Info page ---------- */
 
 .definitions {
   display: grid;
@@ -426,7 +394,6 @@ html[dir="rtl"] .cta-card:hover .cta-arrow { transform: translateX(-4px); }
 }
 .resource-card:hover::after { background: var(--primary); }
 
-/* Information callout (informative tone, not a warning) */
 .disclaimer {
   display: flex; gap: 10px; align-items: flex-start;
   margin: 24px 0 0;
@@ -438,8 +405,6 @@ html[dir="rtl"] .cta-card:hover .cta-arrow { transform: translateX(-4px); }
   font-size: 0.9rem;
 }
 .disclaimer::before { margin-top: 0.2em; }
-
-/* ---------- Buttons ---------- */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55em;
@@ -467,8 +432,6 @@ html[dir="rtl"] .cta-card:hover .cta-arrow { transform: translateX(-4px); }
 .btn-small { padding: 8px 16px; font-size: 0.86rem; }
 .btn-icon-end { flex-direction: row-reverse; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; filter: none; }
-
-/* ---------- Wizard ---------- */
 
 .before-box {
   border-radius: var(--r-lg);
@@ -526,7 +489,6 @@ legend { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; padding: 0;
   background: color-mix(in srgb, var(--tint-strong) 60%, var(--glass));
   box-shadow: var(--glass-hl), 0 0 0 1px var(--primary), var(--shadow-md);
 }
-/* Check badge on the selected card */
 .choice-card::after {
   content: "";
   position: absolute; top: 18px; inset-inline-end: 18px;
@@ -564,9 +526,6 @@ legend { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; padding: 0;
 .field > label,
 .field > .q-row > label,
 .field-label { font-weight: 600; font-size: 0.92rem; color: var(--text); margin: 0; }
-/* Reserve the same label height across a field-grid row, so a label that wraps to two
-   lines doesn't push its input lower than its neighbours' (e.g. "Ville" vs "Votre nom
-   complet (tel qu'inscrit sur le bail)"). */
 .field-grid .field > label,
 .field-grid .field > .q-row { min-height: 3rem; }
 .field-hint { margin: 6px 0 0; font-size: 0.85rem; color: var(--text-soft); }
@@ -627,8 +586,6 @@ legend { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; padding: 0;
 .check input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
 .lang-choice .check { min-width: 150px; }
 
-/* A checkbox with its own "legal basis" disclosure beside it (kept as a sibling of
-   .check, never nested inside the <label>, so clicking "i" can't also toggle the box). */
 .check-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .check-row .check { flex: 1; min-width: 0; }
 
@@ -668,7 +625,6 @@ legend { font-size: 1.55rem; line-height: 1.25; margin-bottom: 18px; padding: 0;
   border-top: 1px solid var(--hairline);
 }
 
-/* Read-aloud buttons (js/speech.js) */
 .speak-step { margin: 0 0 22px; }
 .q-row { display: inline-flex; align-items: center; gap: 10px; }
 div.q-row { display: flex; }
@@ -695,7 +651,6 @@ div.q-row { display: flex; }
   transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Voice dictation (js/dictation.js) */
 .input-row { display: flex; align-items: flex-start; gap: 8px; }
 .input-row input, .input-row textarea { flex: 1; min-width: 0; }
 .mic-btn {
@@ -724,9 +679,6 @@ div.q-row { display: flex; }
 }
 .dictation-status { font-size: 0.82rem; color: var(--primary); font-weight: 500; }
 
-/* Read-aloud and dictation are off until the tenant turns them on with the toggle
-   at the top of the form — most tenants fill the form by reading/typing, and these
-   buttons added clutter for them on both desktop and mobile. */
 .voice-toggle { margin: 0 0 20px; }
 .speak-icon, .speak-step, .mic-btn, .dictation-hint, .dictation-status { display: none; }
 body.voice-enabled .speak-icon { display: grid; }
@@ -734,8 +686,6 @@ body.voice-enabled .speak-step { display: inline-flex; }
 body.voice-enabled .mic-btn { display: grid; }
 body.voice-enabled .dictation-hint { display: flex; }
 body.voice-enabled .dictation-status { display: block; }
-
-/* ---------- Letter result ---------- */
 
 .letter-result { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--hairline); }
 .letter-result > h3 { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; margin-bottom: 8px; }
@@ -800,7 +750,6 @@ body.voice-enabled .dictation-status { display: block; }
 }
 .send-card .map-official:hover { text-decoration: underline; }
 
-/* Map dialog */
 .map-dialog {
   width: min(980px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
@@ -860,15 +809,11 @@ body.voice-enabled .dictation-status { display: block; }
 .map-place-body a { color: var(--primary); font-weight: 600; font-size: 0.82rem; }
 .leaflet-popup-content .map-place-meta { color: #52555c; }
 
-/* ---------- Legal page ---------- */
-
 .legal { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
 .legal-section { border-radius: var(--r-lg); padding: 22px 24px; }
 .legal-section h3 { margin: 0 0 8px; font-size: 1.1rem; }
 .legal-section p { margin: 0; color: var(--text-muted); }
 .legal-section p + p { margin-top: 10px; }
-
-/* ---------- Footer ---------- */
 
 .site-footer {
   border-top: 1px solid var(--hairline);
@@ -893,14 +838,10 @@ body.voice-enabled .dictation-status { display: block; }
 }
 .footer-link:hover { color: var(--primary); border-color: var(--ring); }
 
-/* ---------- Right-to-left (Arabic, Urdu) ---------- */
-
 html[dir="rtl"] .hero { text-align: center; }
 html[dir="rtl"] .letter-paper pre { text-align: left; direction: ltr; }
 html[dir="rtl"] [data-icon="arrow-right"]::before,
 html[dir="rtl"] [data-icon="arrow-left"]::before { transform: scaleX(-1); }
-
-/* ---------- Motion & print ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -916,8 +857,6 @@ html[dir="rtl"] [data-icon="arrow-left"]::before { transform: scaleX(-1); }
   .letter-paper { box-shadow: none; border: none; max-height: none; padding: 0; }
   body { background: #fff; }
 }
-
-/* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
@@ -939,10 +878,6 @@ html[dir="rtl"] [data-icon="arrow-left"]::before { transform: scaleX(-1); }
   .result-actions .btn { min-width: 0; padding: 12px 12px; white-space: normal; text-align: center; line-height: 1.25; }
   .lang-choice .check { flex: 1; min-width: 0; }
 }
-
-/* ---------- Icons ----------
-   24px stroke icons drawn as CSS masks in the current text colour.
-   Usage: data-icon="name" on any element puts the icon before its content. */
 
 :root {
   --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4 11 13'/%3E%3Cpath d='M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'/%3E%3C/svg%3E");

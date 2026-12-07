@@ -115,6 +115,8 @@ Toute nouvelle fonction qui envoie des données doit suivre le même principe et
 - Composant de carte commun (`js/vendor/carte/`) : [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause), fond [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org), chargé à l'ouverture d'une carte
 - Données cartographiques © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), recherche par [Nominatim](https://nominatim.org)
 
+Repères dans le code : [`CODE.md`](CODE.md) (le code publié n'a pas de commentaires ; les fichiers communs sont expliqués dans `outils/communs/CODE.md`).
+
 ## Auteurs
 
 Conçu par [Elvira Carhuallanqui](https://elvirac.ca/), conseillère de la ville

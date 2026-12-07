@@ -1,5 +1,3 @@
-// Translations for UI text. The generated mise-en-demeure letter is written in the language of the
-// lease (French or English, see letter.js), regardless of the interface language selected here.
 
 const RTL_LANGS = ['ar', 'ur'];
 
@@ -189,7 +187,6 @@ const translations = {
     'footer.by': "Conçu par",
     'footer.and': "et",
     'wizard.stepOf': "Étape {n} sur {total}",
-    // Générateur et contenu révisés (novembre 2026)
     'wz.title': "Générer votre lettre de mise en demeure",
     'wz.progress': "Progression",
     'wz.required': "Champ obligatoire",
@@ -483,7 +480,6 @@ const translations = {
     'footer.by': "Designed by",
     'footer.and': "and",
     'wizard.stepOf': "Step {n} of {total}",
-    // Générateur et contenu révisés (novembre 2026)
     'wz.title': "Generate your formal notice letter",
     'wz.progress': "Progress",
     'wz.required': "Required field",
@@ -2553,13 +2549,13 @@ function applyLanguage(lang) {
 
   try {
     localStorage.setItem('dat_lang', lang);
-  } catch (e) { /* storage unavailable, ignore */ }
+  } catch (e) {  }
 }
 
 function getSavedLanguage() {
   let lang = null;
   try {
     lang = localStorage.getItem('dat_lang');
-  } catch (e) { /* storage unavailable, ignore */ }
+  } catch (e) {  }
   return translations[lang] ? lang : 'fr';
 }

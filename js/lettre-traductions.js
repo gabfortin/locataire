@@ -1,8 +1,3 @@
-// Traductions de la lettre, POUR LA LIRE SEULEMENT (bouton « Ma langue » de l'étape 14).
-// La lettre envoyée, téléchargée ou imprimée reste dans la langue du bail (français ou
-// anglais, js/letter.js). Ces modèles suivent exactement la structure de LETTER_TEXT.fr.
-// Brouillons de novembre 2026, sans relecture par des locuteurs natifs : voir A-FAIRE.md.
-// Les champs écrits par la personne (description, autre demande) ne sont pas traduits.
 
 Object.assign(LETTER_TEXT, {
   es: {

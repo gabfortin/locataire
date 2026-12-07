@@ -1,14 +1,8 @@
-// Maps of nearby places (print shops, Bureau en Gros, libraries, Canada Post offices) around the
-// tenant's address, using OpenStreetMap data through Nominatim.
-// Nothing is sent anywhere until the tenant clicks a map button: the address is then geocoded,
-// nearby places are searched, and the map (js/vendor/carte/, OpenFreeMap base map) is loaded on demand.
-// Nominatim's usage policy allows at most 1 request per second, so requests are queued.
 
 (function () {
-  // Composant de carte commun (API de Leaflet dessinée par MapLibre, fond OpenFreeMap), hébergé dans le site
   const CARTE_DIR = 'js/vendor/carte/';
   const CARTE_CSS = ['maplibre-gl.css', 'carte.css'];
-  const CARTE_JS = ['maplibre-gl.js', 'carte.js'];   // dans cet ordre
+  const CARTE_JS = ['maplibre-gl.js', 'carte.js'];
   const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
   const NOMINATIM_DELAY_MS = 1100;
   const SEARCH_RADIUS_KM = 4.5;
@@ -34,7 +28,6 @@
     post: {
       color: '#e08a00',
       query: 'post office',
-      // OSM also tags private shipping stores as post offices: keep Canada Post outlets only.
       accept: (r) => {
         if (r.type !== 'post_office') return false;
         const tags = r.extratags || {};
@@ -102,7 +95,6 @@
     }
   }
 
-  // Runs Nominatim requests one at a time, at most one per second.
   function nominatim(params) {
     const run = nominatimQueue.then(async () => {
       const wait = lastNominatimAt + NOMINATIM_DELAY_MS - Date.now();
@@ -132,7 +124,6 @@
     };
   }
 
-  // Try the full address first, then fall back to the postal code alone.
   async function locateTenant() {
     const { address, city, postal } = tenantAddress();
 
@@ -149,7 +140,6 @@
   }
 
   async function findPlaces(home, categoryNames) {
-    // Search box of roughly SEARCH_RADIUS_KM around the tenant (1° latitude ≈ 111 km).
     const dLat = SEARCH_RADIUS_KM / 111;
     const dLon = SEARCH_RADIUS_KM / (111 * Math.cos((home.lat * Math.PI) / 180));
     const viewbox = [home.lon - dLon, home.lat + dLat, home.lon + dLon, home.lat - dLat].join(',');
@@ -206,7 +196,6 @@
     return `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${home.lat},${home.lon};${place.lat},${place.lon}`;
   }
 
-  // Builds a label whose text follows the interface language (applyLanguage updates [data-i18n]).
   function i18nSpan(key) {
     const span = document.createElement('span');
     span.setAttribute('data-i18n', key);
@@ -255,7 +244,6 @@
   function renderMap(state, home, places) {
     if (!state.map) {
       state.map = L.map(state.canvas, { scrollWheelZoom: false });
-      // Fond de carte : OpenFreeMap (données OpenStreetMap), posé par le composant avec son crédit
     }
     if (state.layer) state.layer.remove();
     state.layer = L.featureGroup().addTo(state.map);
@@ -270,7 +258,6 @@
       }).bindPopup(placeDetails(place, home)).addTo(state.layer);
     });
 
-    // Leaflet needs the container to be visible to measure it.
     state.map.invalidateSize();
     if (places.length) {
       state.map.fitBounds(state.layer.getBounds(), { padding: [24, 24], maxZoom: 16 });
@@ -306,7 +293,6 @@
     const addressKey = JSON.stringify(tenantAddress());
     openDialog(kind);
 
-    // Same address as last time: the results are still there.
     if (state.loadedFor === addressKey) {
       state.map.invalidateSize();
       return;
@@ -336,7 +322,6 @@
     }
   }
 
-  // A new letter may use a different address: drop the old results.
   function reset() {
     if (dialog.open) dialog.close();
     Object.values(panels).forEach((state) => {
@@ -354,7 +339,6 @@
   });
   document.getElementById('btn-generate').addEventListener('click', reset);
   document.getElementById('map-close').addEventListener('click', () => dialog.close());
-  // Clicking the dimmed backdrop (outside the dialog body) closes it.
   dialog.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });

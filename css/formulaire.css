@@ -1,17 +1,6 @@
-/* ==========================================================================
-   Style C « plus coloré », avec la mise en page « formulaire informatif »,
-   adopté en novembre 2026 à la demande d'Elvira Carhuallanqui.
-   Chargé APRÈS style.css et raffinements.css.
-
-   - Mise en page formulaire informatif, palette sarcelle : titres sarcelle foncé,
-     boutons sarcelle, colonne d'information teintée à gauche, une question à la fois.
-   - Options sur fond gris clair qui deviennent vertes une fois choisies.
-   - Toujours sobre : aucun dégradé, coins de 4 à 10 px.
-     Seule exception aux coins sobres : la pastille flottante de la voix.
-   ========================================================================== */
 
 @font-face {
-  font-family: 'Great Vibes'; /* signature électronique (SIL OFL, fonts/OFL-GreatVibes.txt) */
+  font-family: 'Great Vibes';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
@@ -19,19 +8,17 @@
 }
 
 :root {
-  /* Palette sarcelle (novembre 2026). */
-  --navy: #0c2f3a;           /* titres */
-  --title-blue: #0f6b72;     /* titre du générateur */
-  --action: #0f6b72;         /* boutons d'action : texte blanc 6,3:1 */
+  --navy: #0c2f3a;
+  --title-blue: #0f6b72;
+  --action: #0f6b72;
   --action-hover: #0b565c;
-  --side-bg: #eaf4f4;        /* barre du haut et colonne d'information du générateur */
+  --side-bg: #eaf4f4;
   --option-bg: #f6f8f8;
   --option-border: #d3dddd;
-  --selected: #1a9455;       /* option choisie (vert de marque) */
+  --selected: #1a9455;
   --selected-bg: #eaf6ef;
-  --req: #b42318;            /* astérisque des champs obligatoires */
+  --req: #b42318;
   --error-bg: #fdecea;
-  /* Le bleu hérité du style C (liens, numéros, focus) passe aussi au sarcelle */
   --primary: #0f6b72;
   --primary-2: #0b565c;
   --primary-fill: #0f6b72;
@@ -66,7 +53,6 @@
     --ring: rgba(124, 199, 204, 0.5);
   }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :root:where([data-theme="dark"]) {
     --navy: #d6ecee;
     --title-blue: #7cc7cc;
@@ -90,23 +76,18 @@
     --ring: rgba(124, 199, 204, 0.5);
   }
 
-
-/* ---------- Couleurs générales ---------- */
 h1, h2, h3, h4, legend { color: var(--navy); }
 .hero h1 { color: var(--navy); }
 .btn-primary { background: var(--action); border-color: var(--action); color: #fff; }
 .btn-primary:hover { background: var(--action-hover); border-color: var(--action-hover); color: #fff; opacity: 1; }
 .cta-card.cta-primary { background: var(--action); border-color: var(--action); }
 .step-num { background: var(--action); }
-/* Barre du haut en bleu pâle, comme la colonne d'information du générateur */
 .site-header { background: var(--side-bg); border-bottom-color: var(--option-border); }
 .lang-switcher select { background-color: var(--glass); border-color: var(--option-border); }
-/* Logo : maison contenant une lettre (assets/icon.svg, aussi favicon et icône du téléphone) */
 .brand-mark { display: block; width: 34px; height: 34px; padding: 0; background: none; border-radius: 9px; }
 .step-contact { display: flex; gap: 8px; align-items: center; font-weight: 600; color: var(--text) !important; }
 .step-contact::before { color: var(--action); }
 
-/* ---------- Générateur : colonne d'information + question ---------- */
 #view-wizard { padding-top: 32px; }
 .wizard-layout {
   max-width: 1180px;
@@ -150,7 +131,6 @@ h1, h2, h3, h4, legend { color: var(--navy); }
 .wizard-main legend { font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.2; margin-bottom: 24px; }
 .step-hint { margin: -12px 0 16px !important; }
 
-/* Options : une par ligne, fond gris clair, verte une fois choisie */
 .choice-list { display: flex !important; flex-direction: column; gap: 12px; margin-bottom: 16px; }
 .check.option {
   min-height: 64px;
@@ -190,8 +170,6 @@ h1, h2, h3, h4, legend { color: var(--navy); }
 .wizard-main .field input, .wizard-main .field textarea { background: var(--option-bg); border-color: var(--option-border); }
 .wizard-main .field input:focus, .wizard-main .field textarea:focus { background: var(--field-bg); border-color: var(--action); }
 .wizard-main .field.full { margin: 0; }
-/* Un champ placé sous une liste d'options (préjudice, « Autre chose ») ; jamais dans une grille,
-   où une marge décalerait les colonnes. */
 .wizard-main fieldset > .checkbox-grid + .field { margin-top: 22px; }
 
 .details-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
@@ -209,13 +187,10 @@ h1, h2, h3, h4, legend { color: var(--navy); }
   font-size: 0.93rem;
 }
 .wizard-main .wizard-nav { margin-top: 32px; }
-/* Étape 15 : consigne de joindre le PDF au courriel ouvert (mailto: ne joint rien lui-même) */
 .email-attach { color: var(--req); font-weight: 700; }
 
-/* Les notes « base légale » sont maintenant dans la colonne de gauche */
 .wizard-main .law-note { display: none; }
 
-/* ---------- Pastille flottante : lecture à voix haute et dictée ---------- */
 .voice-pill {
   position: fixed; inset-inline-start: 24px; bottom: 24px; z-index: 25;
   display: none; align-items: center; gap: 8px;
@@ -234,11 +209,8 @@ body.on-wizard .voice-pill { display: inline-flex; }
 .voice-pill:hover { border-color: var(--action); }
 .voice-pill[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: #fff; }
 .voice-pill[aria-pressed="true"]::before { color: #fff; }
-/* La pastille remplace l'ancienne case à cocher ; les boutons « Écouter » de chaque question
-   restent ceux de js/speech.js. Le bouton « Écouter ce que j'ai écrit » est toujours visible. */
 .no-tts #btn-read-details, .no-tts #btn-read-letter { display: none; }
 
-/* ---------- Lettre ---------- */
 .letter-result { margin-top: 0; padding-top: 0; border-top: none; }
 .letter-result > h2 { display: flex; align-items: center; gap: 10px; font-size: 1.6rem; margin: 0 0 8px; }
 .letter-result > h2::before {
@@ -254,14 +226,11 @@ body.on-wizard .voice-pill { display: inline-flex; }
 .letter-bold { font-weight: 700; }
 .letter-esig { display: inline-block; padding-inline-start: 6px; font-family: 'Great Vibes', cursive; font-size: 2.1em; line-height: 1.1; }
 
-/* Signature électronique : case facultative sous les tons, à l'étape 13 */
 .esign-choice { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--option-border); }
 .esign-choice .field-hint { margin: 0 0 12px; }
 
-/* Sous la lettre : les boutons d'action, puis « Terminer » (à droite, comme « Étape suivante ») */
 .finish-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--option-border); }
 .finish-row[hidden] { display: none; }
-/* Étape 14 : lire la lettre dans la langue du bail (envoyée) ou dans la langue de l'interface */
 .letter-view { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 10px; }
 .letter-view[hidden] { display: none; }
 .letter-view-label { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-inline-end: 4px; }
@@ -276,7 +245,6 @@ body.on-wizard .voice-pill { display: inline-flex; }
 .letter-view-note { margin-top: 0; }
 #letter-text[dir="rtl"] { text-align: right; }
 
-/* Étape 15 : Bravo, puis deux sections « Par courriel » et « Par la poste » */
 .send-section { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--option-border); }
 .send-section > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 1.3rem; color: var(--navy); }
 .send-section > h3::before { color: var(--action); }
@@ -290,7 +258,6 @@ body.on-wizard .voice-pill { display: inline-flex; }
 #stage-send .wizard-nav { margin-top: 30px; }
 .send-section .disclaimer { margin-top: 18px; }
 
-/* « Bravo » à l'arrivée sur l'étape 15 */
 .done-panel {
   display: flex; align-items: center; gap: 18px;
   margin: 28px 0 0;
@@ -313,7 +280,6 @@ body.on-wizard .voice-pill { display: inline-flex; }
 @keyframes doneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .letter-result .send-guide.send-section { margin-top: 30px; }
 
-/* ---------- Fenêtre d'accueil « À propos et avis légal » ---------- */
 .terms-dialog {
   width: min(760px, calc(100vw - 24px));
   max-height: min(88vh, 900px);
@@ -355,7 +321,6 @@ body.on-wizard .voice-pill { display: inline-flex; }
 .terms-accept:disabled { background: var(--option-border); color: var(--text-soft); cursor: not-allowed; }
 .terms-accept:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
 
-/* ---------- Petits écrans : la question d'abord, l'information ensuite ---------- */
 @media (max-width: 860px) {
   #view-wizard { padding-top: 20px; }
   .wizard-layout { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
@@ -375,19 +340,10 @@ body.on-wizard .voice-pill { display: inline-flex; }
 @media print {
   .wizard-side, .voice-pill, .result-tools, .finish-row, .done-panel, .letter-view, .letter-view-note,
   .req-note { display: none !important; }
-  /* « Imprimer » est à l'étape 15 : on imprime la lettre de l'étape 14, même masquée à l'écran */
   #stage-letter[hidden] { display: block !important; }
   #stage-send { display: none !important; }
   .wizard-layout { display: block; }
 }
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   Touches du style « verre » de gabfortin (style B, compteurvelo.com), novembre 2026.
-   Même principe que l'hybride D : fond coloré discret et immobile, verre léger,
-   ombres douces. On garde la palette sarcelle, les polices, les boutons carrés et la
-   mise en page. Pas de dérive animée du fond, pas de titre en dégradé.
-   Les fenêtres modales restent opaques (--surface-solid).
-   ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
   --glass: rgba(255, 255, 255, 0.72);
@@ -403,7 +359,7 @@ body.on-wizard .voice-pill { display: inline-flex; }
   --mesh-2: rgba(26, 148, 85, 0.12);
   --mesh-3: rgba(41, 140, 226, 0.10);
   --mesh-base: #f2f6f5;
-  --surface-solid: #ffffff;   /* fenêtres (avis légal, carte) : jamais en verre */
+  --surface-solid: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
@@ -422,7 +378,6 @@ body.on-wizard .voice-pill { display: inline-flex; }
     --surface-solid: #171d1d;
   }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :root:where([data-theme="dark"]) {
     --glass: rgba(26, 34, 34, 0.66);
     --glass-strong: rgba(26, 34, 34, 0.82);
@@ -439,11 +394,8 @@ body.on-wizard .voice-pill { display: inline-flex; }
     --surface-solid: #171d1d;
   }
 
-
-/* ---------- Fond : uni, comme la barre du haut ---------- */
 body { background-color: var(--mesh-base); }
 
-/* ---------- Barre du haut : verre ---------- */
 .site-header {
   background: rgba(234, 244, 244, 0.62);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -453,11 +405,8 @@ body { background-color: var(--mesh-base); }
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) .site-header { background: rgba(14, 22, 22, 0.6); border-bottom-color: rgba(255, 255, 255, 0.08); }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :where(:root[data-theme="dark"]) .site-header { background: rgba(14, 22, 22, 0.6); border-bottom-color: rgba(255, 255, 255, 0.08); }
 
-
-/* ---------- Surfaces en verre léger ---------- */
 .cta-card:not(.cta-primary),
 .step,
 .definition,
@@ -480,12 +429,10 @@ body { background-color: var(--mesh-base); }
 }
 .wizard-side { background: var(--side-bg); }
 
-/* Carte principale : sarcelle pleine, avec le reflet et l'ombre du verre */
 .cta-card.cta-primary {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 34px -12px rgba(15, 107, 114, 0.55);
 }
 
-/* Repères en pilules (les boutons restent carrés) */
 .voice-pill {
   background: var(--glass-strong);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -493,8 +440,6 @@ body { background-color: var(--mesh-base); }
   box-shadow: var(--glass-hl), var(--glass-shadow);
 }
 
-/* « Lecture et dictée » : bouton rond, à mi-hauteur de l'écran sur le bord ;
-   le libellé apparaît en bulle au survol ou au clavier (toujours lu par les lecteurs d'écran). */
 .voice-pill {
   top: 50%; bottom: auto; transform: translateY(-50%);
   justify-content: center;
@@ -513,8 +458,6 @@ body { background-color: var(--mesh-base); }
   transition: opacity 0.15s var(--ease);
 }
 .voice-pill:hover > span, .voice-pill:focus-visible > span { opacity: 1; }
-/* Sous 1280 px, il n'y a plus de marge libre à gauche du générateur : le bouton
-   retourne dans le coin inférieur pour ne pas cacher la question ni la colonne. */
 @media (max-width: 1279px) {
   .voice-pill { inset-inline-start: 12px; top: auto; bottom: 12px; transform: none; }
 }
@@ -526,7 +469,6 @@ body { background-color: var(--mesh-base); }
 }
 .dictation-hint-text { min-width: 0; }
 
-/* Options du générateur : verre clair, reflet en haut */
 .check.option {
   background: var(--option-bg);
   border-color: var(--glass-border);
@@ -538,49 +480,36 @@ body { background-color: var(--mesh-base); }
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) .check.option:hover { border-color: var(--primary); }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :where(:root[data-theme="dark"]) .check.option:hover { border-color: var(--primary); }
 
-
-/* Barre de progression un peu plus présente, avec une lueur */
 .wz-progress-track { height: 5px; border-radius: 3px; background: rgba(15, 107, 114, 0.14); }
 .wz-progress-fill { box-shadow: 0 0 10px rgba(15, 107, 114, 0.45); }
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) .wz-progress-track { background: rgba(255, 255, 255, 0.14); }
   :where(:root:not([data-theme="light"])) .wz-progress-fill { background: var(--primary); box-shadow: 0 0 10px rgba(124, 199, 204, 0.45); }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :where(:root[data-theme="dark"]) .wz-progress-track { background: rgba(255, 255, 255, 0.14); }
   :where(:root[data-theme="dark"]) .wz-progress-fill { background: var(--primary); box-shadow: 0 0 10px rgba(124, 199, 204, 0.45); }
 
-
-/* Bouton principal : même forme carrée, petit reflet et ombre colorée */
 .btn-primary {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px -6px rgba(15, 107, 114, 0.6);
 }
 
-/* Pied de page translucide */
 .site-footer { background: rgba(255, 255, 255, 0.35); border-top-color: rgba(15, 107, 114, 0.12); }
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) .site-footer { background: rgba(0, 0, 0, 0.2); border-top-color: rgba(255, 255, 255, 0.08); }
 }
-/* Thème sombre forcé (futur bouton de thème : <html data-theme="dark">), mêmes règles que ci-dessus. */
   :where(:root[data-theme="dark"]) .site-footer { background: rgba(0, 0, 0, 0.2); border-top-color: rgba(255, 255, 255, 0.08); }
 
-
-/* Le verre crée un contexte d'empilement : garder la barre et le bouton de voix au-dessus */
 .site-header { z-index: 30; }
 
-/* Fenêtres modales opaques : le texte à lire et à accepter ne doit pas laisser voir la page dessous */
 .terms-dialog, .map-dialog { background: var(--surface-solid); }
 
-/* Mouvement réduit / impression : rien d'animé ici ; à l'impression, fond blanc */
 @media print {
   body { background: #fff; }
   .wizard-side, .letter-paper { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 }
 
-/* ---------- Lecteur de bail (étapes 4 et 6, js/scan.js) ---------- */
 [data-icon="camera"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2.2h5.6L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z'/%3E%3Ccircle cx='12' cy='12.8' r='3.4'/%3E%3C/svg%3E"); }
 .scan-box {
   max-width: 620px;
@@ -598,7 +527,6 @@ body { background-color: var(--mesh-base); }
   width: 40px; height: 40px; border-radius: var(--r-md);
   background: var(--primary-fill); color: #fff; font-size: 1.2rem;
 }
-/* Replié par défaut : une seule ligne cliquable (icône + « Gagnez du temps… ») */
 .scan-summary {
   display: flex; align-items: center; gap: 14px;
   padding: 12px 18px 12px 12px;
@@ -630,20 +558,15 @@ html[dir="rtl"] .scan-body { padding: 0 66px 18px 20px; }
 .scan-status.ok { color: var(--selected); }
 .scan-status.warn { color: var(--req); }
 @media (prefers-color-scheme: light) { :where(:root:not([data-theme="dark"])) .scan-status.ok { color: #12733f; } }
-/* Thème clair forcé (futur bouton de thème : <html data-theme="light">), mêmes règles que ci-dessus. */
  :where(:root[data-theme="light"]) .scan-status.ok { color: #12733f; } 
 
-/* Champ rempli à partir du bail : teinte verte jusqu'à ce que la personne le modifie */
 .wizard-main .field input.autofilled { background: var(--selected-bg); border-color: var(--selected); }
 @media (max-width: 560px) {
   .scan-body, html[dir="rtl"] .scan-body { padding: 0 16px 16px; }
 }
-/* Une valeur en caractères latins (adresse, nom) garde son ordre même en arabe ou en ourdou */
 .wizard-main .field input, .wizard-main .field textarea { unicode-bidi: plaintext; }
 .letter-paper:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 
-/* Étape 15 : « Ce qui est demandé au comptoir » et « Coût approximatif » repliés par défaut
-   (icône + titre), dépliés au clic */
 .send-card-more { display: block; align-self: start; padding: 0; }
 .send-card-more > summary {
   display: flex; align-items: center; gap: 14px;
@@ -666,38 +589,25 @@ html[dir="rtl"] .scan-body { padding: 0 66px 18px 20px; }
 .send-card-more > p { padding: 0 22px 20px; }
 .send-card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 22px 20px; }
 #pdf-error { margin: -6px 0 16px; }
-/* Langue du bail lue ≠ langue choisie à l'étape 3 */
 .scan-lang { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--req); border-radius: var(--r-md); background: var(--error-bg); }
 .scan-lang[hidden] { display: none; }
 .scan-lang p { margin: 0; flex: 1 1 260px; font-size: 0.9rem; font-weight: 600; color: var(--text); }
 .scan-lang.done { border-color: var(--selected); background: var(--selected-bg); }
 
-/* Couleurs du bouton « i » (bloc commun ci-dessous). Ici, le bouton ouvre la
-   page « À propos et avis légal » (data-goto="legal") : la modale du bloc ne
-   sert pas, mais le bloc reste identique à celui des autres sites. */
 :root {
   --gf-info-1: #0f6b72; --gf-info-2: #0b565c; --gf-info-trait: var(--primary);
   --gf-info-fond: var(--glass-strong); --gf-info-bordure: var(--glass-border);
   --gf-info-rayon: var(--r-xl); --gf-info-fermer: var(--glass);
   --gf-info-titre: var(--text); --gf-info-texte: var(--text-muted); --gf-info-lien: var(--primary);
 }
-/* Le « i » se colle au sélecteur de langue (propriétés logiques : arabe et ourdou en RTL). */
 .header-inner .gf-info-btn { margin-inline-start: auto; margin-inline-end: -6px; }
 
-/* ── Bouton « i » + modale « À propos » ──────────────────────────────────────
-   Version sobre (novembre 2026), la même que sur les cartes
-   (MAP-DESIGN-SYSTEM.md) : cercle à contour de 1,5 px, fond transparent, sans
-   dégradé, ombre, pulsation ni grossissement ; teinte légère au survol.
-   Bloc identique dans tous les sites hors cartes ; seules les variables
-   --gf-info-* (définies juste au-dessus) changent d'un site à l'autre.
-   --gf-info-trait : couleur du contour et du « i » (repli : --gf-info-2) ;
-   la faire suivre le mode sombre. Script : apropos.js. */
 .gf-info-btn {
   position: relative;
   display: flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
   padding: 0;
-  border: 1.5px solid currentColor;   /* même épaisseur que « Me soutenir » (don.js) */
+  border: 1.5px solid currentColor;
   background: transparent;
   color: var(--gf-info-trait, var(--gf-info-2)); cursor: pointer;
   transition: background-color .2s ease;
@@ -756,12 +666,6 @@ html[dir="rtl"] .scan-body { padding: 0 66px 18px 20px; }
 }
 @media print { .gf-info-btn, .gf-info-overlay { display: none !important; } }
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   Sobriété (novembre 2026) : retirer ce qui fait « site généré ».
-   Cartes sans icône, sans flèche ni ombre, coins presque droits ; accueil et
-   pied de page alignés à gauche, comme un guide.
-   ═══════════════════════════════════════════════════════════════════════════ */
 .cta-card,
 .cta-card.cta-primary,
 .cta-card:not(.cta-primary),

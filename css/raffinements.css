@@ -1,21 +1,4 @@
-/* ==========================================================================
-   Raffinements du style « institutionnel » (adoptés en novembre 2026).
-   Chargé APRÈS style.css ; référence du style C dans ~/Developer/DESIGN-PAGES.md.
 
-   1. Polices hébergées localement (aucune requête externe) : Source Serif 4
-      pour le texte, les titres et les questions, Schibsted Grotesk pour les intertitres et les cartes.
-   2. Touche « sceau » : filet sous les titres, numéros d'étape cerclés,
-      liseré en haut de la lettre (vert de marque depuis novembre 2026,
-      laiton auparavant).
-   3. Lisibilité : texte plus grand, gris plus foncé, lignes plus courtes.
-   4. Formulaire : choix sélectionné plus net, « Étape 1 sur 5 · … ».
-   5. Petits raffinements : pastilles de confiance, définitions, focus.
-   6. Harmonisation avec le style A (novembre 2026) : boutons noirs
-      rectangulaires, pas d'ombre au repos, survol sobre, liens discrets,
-      bloc « Sources ».
-   ========================================================================== */
-
-/* ---------- 1. Source Serif 4 (SIL OFL, fonts/OFL-SourceSerif.txt) pour le texte courant ---------- */
 @font-face {
   font-family: 'Source Serif 4';
   font-style: normal;
@@ -32,7 +15,6 @@
   src: url('../fonts/source-serif-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* Schibsted Grotesk (SIL OFL, fonts/OFL-SchibstedGrotesk.txt) pour les intertitres, cartes et repères */
 @font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
@@ -50,16 +32,13 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 :root {
-  /* Les écritures non latines (arabe, ourdou, pendjabi) retombent sur les polices du système. */
   --font-head: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --font-body: 'Source Serif 4', Georgia, 'Times New Roman', 'Noto Serif', serif;
   --seal: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent);
 }
 
-/* ---------- 3. Lisibilité ---------- */
 body { font-size: 17px; line-height: 1.65; }
 h1, h2, h3, h4, legend { letter-spacing: -0.02em; }
-/* Titres de page et questions du formulaire dans la police du texte */
 h1, legend { font-family: var(--font-body); font-weight: 600; }
 .lead { font-size: 1.15rem; line-height: 1.6; }
 .cta-desc,
@@ -71,7 +50,6 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
 .field-hint { font-size: 1rem; line-height: 1.6; }
 .step-body p, .legal-section p, .definition p { max-width: 70ch; }
 
-/* ---------- 2. Touche « sceau » en laiton ---------- */
 .view h1::after {
   content: "";
   display: block;
@@ -84,7 +62,6 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
 .step-num { box-shadow: var(--seal); }
 .letter-paper { border-top: 4px solid var(--accent); }
 
-/* ---------- 4. Formulaire ---------- */
 .wizard-step-label + form .wizard-step legend, .wizard-step legend { margin-top: 4px; }
 .wizard-step-label {
   margin: 28px 0 0;
@@ -93,11 +70,8 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
   color: var(--accent);
 }
 @media (prefers-color-scheme: light) { :where(:root:not([data-theme="dark"])) .wizard-step-label { color: #12733f; } }
-/* Thème clair forcé (futur bouton de thème : <html data-theme="light">), mêmes règles que ci-dessus. */
  :where(:root[data-theme="light"]) .wizard-step-label { color: #12733f; } 
-  /* vert foncé : >= 4.5:1 sur --bg */
 
-/* Choix sélectionné : fond clair conservé, bordure marine de 2 px, icône pleine */
 .choice-card:has(input:checked) {
   background: var(--glass);
   border-color: var(--primary);
@@ -113,18 +87,11 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
   color: #fff;
 }
 
-/* ---------- 6. Petits raffinements ---------- */
-
-/* Définitions : trait laiton collé au bord, sur toute la hauteur */
 .definition::before { inset-block: 0; width: 4px; }
 
-/* Focus du titre après changement de page : souligné laiton plutôt qu'un cadre */
 .view h1[tabindex="-1"]:focus { outline: none; }
 .view h1[tabindex="-1"]:focus-visible::after { width: 96px; transition: width 0.25s var(--ease); }
 
-/* ---------- 6. Harmonisation avec le style A (novembre 2026) ---------- */
-
-/* Boutons : couleurs du style A (noir, ou contour), forme rectangulaire du style C */
 .btn {
   border-radius: var(--r-sm);
   font-weight: 600;
@@ -144,7 +111,6 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
 }
 .btn-ghost:hover { background: var(--glass); border-color: var(--text); color: var(--text); }
 
-/* Survol sobre : la bordure fonce, sans déplacement ; ombre seulement au survol */
 .step:hover,
 .resource-card:hover,
 .choice-card:hover { transform: none; }
@@ -156,7 +122,6 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
 }
 .choice-card:not(:has(input:checked)):hover { border-color: var(--border-hover); }
 
-/* Liens dans le texte : soulignement gris pâle décalé de 3 px, qui fonce au survol */
 .view p a,
 .view li a,
 .disclaimer a,
@@ -178,7 +143,6 @@ h1, legend { font-family: var(--font-body); font-weight: 600; }
   text-decoration-color: currentColor;
 }
 
-/* Bloc « Sources » en fin de page (.source-note du style A) */
 .source-note {
   margin-top: 36px;
   padding-top: 18px;

@@ -9,12 +9,12 @@
 <meta name="description" content="Aide aux locataires présente les droits des locataires de Montréal, les étapes habituelles face à un logement insalubre et un générateur de modèle de lettre de mise en demeure, en 8 langues.">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=1.6.0">
+<link rel="stylesheet" href="css/style.css?v=1.7.0">
 <link rel="preload" href="fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/raffinements.css?v=1.6.0">
-<link rel="stylesheet" href="css/formulaire.css?v=1.6.0">
-<link rel="stylesheet" href="css/chargement.css?v=1.6.0">
-<link rel="stylesheet" href="css/chargement-scanner.css?v=1.6.0">
+<link rel="stylesheet" href="css/raffinements.css?v=1.7.0">
+<link rel="stylesheet" href="css/formulaire.css?v=1.7.0">
+<link rel="stylesheet" href="css/chargement.css?v=1.7.0">
+<link rel="stylesheet" href="css/chargement-scanner.css?v=1.7.0">
 <script>window.goatcounter = {path: function(p) { return location.host + p }}</script>
 <script data-goatcounter="https://gabfortin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -27,7 +27,6 @@
     <a href="#" class="brand" data-view-link="home">
       <span class="brand-name">Aide aux locataires</span>
     </a>
-    <!-- Bouton « i » : ouvre la page « À propos et avis légal », déjà traduite (DESIGN-PAGES.md) -->
     <button type="button" class="gf-info-btn" data-goto="legal" aria-label="À propos et avis légal" data-i18n-aria-label="footer.legal">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="7.6" r="1.4" fill="currentColor"/><path d="M12 11v6.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
     </button>
@@ -49,7 +48,6 @@
 
 <main id="app" tabindex="-1">
 
-  <!-- HOME VIEW -->
   <section class="view active" id="view-home">
     <div class="container hero">
       <h1 data-i18n="home.title">Vos droits de locataire,<br>expliqués simplement.</h1>
@@ -70,7 +68,6 @@
     </div>
   </section>
 
-  <!-- INFO VIEW -->
   <section class="view" id="view-info">
     <div class="container">
       <button class="back-link" data-goto="home" data-icon="arrow-left"><span data-i18n="common.back">Retour</span></button>
@@ -200,8 +197,6 @@
     </div>
   </section>
 
-  <!-- WIZARD VIEW : mise en page « formulaire informatif »
-       (informations et base légale à gauche, une question à la fois à droite). -->
   <section class="view" id="view-wizard">
     <div class="container wizard-layout">
 
@@ -222,7 +217,6 @@
           <span class="dictation-hint-text"><span data-i18n="dictation.hintButton" hidden>Vous pouvez répondre oralement à l'aide du bouton microphone situé à côté des champs.</span> <span data-i18n="dictation.hintKeyboard">Sur téléphone, le micro du clavier permet aussi de dicter.</span></span>
         </p>
 
-        <!-- Informations et base légale propres à chaque étape (affichées par js/main.js) -->
         <div class="wz-asides">
           <section class="wz-aside" data-aside="informed">
             <h2 data-i18n="wz.aside.info">Informations</h2>
@@ -324,7 +318,6 @@
         <form id="letter-form" novalidate>
           <p class="req-note"><span class="req" aria-hidden="true">*</span> <span data-i18n="wz.required">Champ obligatoire</span></p>
 
-          <!-- 1. Le locateur a-t-il déjà été informé ? -->
           <fieldset class="wizard-step active" data-step-id="informed">
             <legend><span data-i18n="wz.informed.legend">Avez-vous déjà informé votre locateur du problème ?</span> <span class="req" aria-hidden="true">*</span></legend>
             <div class="choice-grid choice-list" data-required-group="informed">
@@ -343,7 +336,6 @@
             </div>
           </fieldset>
 
-          <!-- 2. Type de problème -->
           <fieldset class="wizard-step" data-step-id="category">
             <legend><span data-i18n="wz.category.legend">Votre problème concerne…</span> <span class="req" aria-hidden="true">*</span></legend>
             <div class="choice-grid choice-list">
@@ -360,7 +352,6 @@
             </div>
           </fieldset>
 
-          <!-- 3. Langue du bail -->
           <fieldset class="wizard-step" data-step-id="leaselang">
             <legend><span data-i18n="wizard.field.leaseLang">En quelle langue votre bail est-il rédigé ?</span> <span class="req" aria-hidden="true">*</span></legend>
             <div class="choice-grid choice-list">
@@ -370,7 +361,6 @@
             <p class="field-hint" data-i18n="wizard.leaseLang.hint">La lettre sera rédigée dans la langue de votre bail.</p>
           </fieldset>
 
-          <!-- 4. Qui envoie la lettre -->
           <fieldset class="wizard-step" data-step-id="tenant">
             <legend data-i18n="wizard.step2.legend">Vos informations</legend>
             <details class="scan-box" data-scan-step="tenant">
@@ -397,7 +387,6 @@
             </div>
           </fieldset>
 
-          <!-- 5. Coordonnées -->
           <fieldset class="wizard-step" data-step-id="contact">
             <legend data-i18n="wz.contact.legend">Vos coordonnées</legend>
             <div class="field-grid">
@@ -424,7 +413,6 @@
             </div>
           </fieldset>
 
-          <!-- 6. Locateur -->
           <fieldset class="wizard-step" data-step-id="landlord">
             <legend data-i18n="wizard.step3.legend">Informations sur votre locateur</legend>
             <details class="scan-box" data-scan-step="landlord">
@@ -451,7 +439,6 @@
             </div>
           </fieldset>
 
-          <!-- 7. Problèmes (une liste à puces : la ligne devient verte une fois cochée) -->
           <fieldset class="wizard-step" data-step-id="problems">
             <legend data-i18n="wz.problems.legend">Quels problèmes vivez-vous ?</legend>
             <p class="field-hint step-hint" data-i18n="wizard.field.issuesLabel">Cochez ce qui s'applique</p>
@@ -475,7 +462,6 @@
             </div>
           </fieldset>
 
-          <!-- 8. Description -->
           <fieldset class="wizard-step" data-step-id="description">
             <legend data-i18n="wz.description.legend">Décrivez la situation</legend>
             <div class="field">
@@ -489,7 +475,6 @@
             </div>
           </fieldset>
 
-          <!-- 9. Dates -->
           <fieldset class="wizard-step" data-step-id="dates">
             <legend data-i18n="wz.dates.legend">Depuis quand ?</legend>
             <div class="field-stack">
@@ -504,7 +489,6 @@
             </div>
           </fieldset>
 
-          <!-- 10. Préjudice -->
           <fieldset class="wizard-step" data-step-id="prejudice">
             <legend data-i18n="wz.prejudice.legend">Comment cette situation vous affecte-t-elle ?</legend>
             <p class="field-hint step-hint" data-i18n="wizard.field.issuesLabel">Cochez ce qui s'applique</p>
@@ -524,7 +508,6 @@
             </div>
           </fieldset>
 
-          <!-- 11. Délai -->
           <fieldset class="wizard-step" data-step-id="deadline">
             <legend data-i18n="wz.deadline.legend">Quel délai voulez-vous donner à votre locateur ?</legend>
             <div class="field field-narrow">
@@ -534,7 +517,6 @@
             </div>
           </fieldset>
 
-          <!-- 12. Ce que je demande -->
           <fieldset class="wizard-step" data-step-id="demands">
             <legend><span data-i18n="wz.demands.legend">Qu'est-ce que je veux demander ?</span> <span class="req" aria-hidden="true">*</span></legend>
             <p class="field-hint step-hint" data-i18n="wizard.field.issuesLabel">Cochez ce qui s'applique</p>
@@ -550,7 +532,6 @@
             </div>
           </fieldset>
 
-          <!-- 13. Ton -->
           <fieldset class="wizard-step" data-step-id="tone">
             <legend data-i18n="wz.tone.legend">Quel ton voulez-vous donner à votre lettre ?</legend>
             <div class="choice-grid choice-list">
@@ -558,7 +539,6 @@
               <label class="check option"><input type="radio" name="tone" value="cordial"><span class="option-text"><span class="option-title" data-i18n="wz.tone.cordial">Cordial</span><span class="option-desc" data-i18n="wz.tone.cordialDesc">Plus conciliant, si la relation avec votre locateur est bonne.</span></span></label>
               <label class="check option"><input type="radio" name="tone" value="ferme"><span class="option-text"><span class="option-title" data-i18n="wz.tone.ferme">Ferme</span><span class="option-desc" data-i18n="wz.tone.fermeDesc">Plus direct, si vos demandes précédentes sont restées sans réponse.</span></span></label>
             </div>
-            <!-- Signature électronique (facultative) : choisie ici pour que la page de la lettre ne montre que les boutons d'action -->
             <div class="esign-choice">
               <p class="field-hint" data-i18n="wz.esign.text">Vous ne pouvez pas signer la lettre à la main ? En cliquant sur « J'accepte », votre nom est ajouté sur la ligne de signature, dans une écriture manuscrite.</p>
               <label class="check option"><input type="checkbox" name="esign" value="1"><span class="option-text"><span class="option-title" data-i18n="wz.esign.accept">J'accepte de signer électroniquement</span></span></label>
@@ -575,7 +555,6 @@
         </form>
 
         <div class="letter-result" id="letter-result" hidden>
-          <!-- Étape 14 : la lettre (lire, écouter, modifier), puis « Envoyer la lettre » -->
           <div class="result-stage" id="stage-letter">
             <div class="done-panel" id="ready-panel" tabindex="-1">
               <span class="done-check" aria-hidden="true"></span>
@@ -592,7 +571,6 @@
             <button type="button" class="btn btn-small btn-ghost" id="btn-edit" data-icon="pen"><span data-i18n="wz.result.edit">Modifier mes réponses</span></button>
           </div>
 
-            <!-- Lire la lettre dans la langue de l'interface (traduction, lecture seulement) -->
             <div class="letter-view" id="letter-view" role="group" aria-labelledby="letter-view-label" hidden>
               <span class="letter-view-label" id="letter-view-label" data-i18n="wz.letterView.label">Lire la lettre en :</span>
               <button type="button" class="letter-view-btn" id="letter-view-lease" aria-pressed="true"></button>
@@ -605,13 +583,11 @@
           </div>
 
             <div class="finish-row">
-              <!-- Revenir à l'étape 13 (ex. cocher la signature électronique), puis aux autres -->
               <button type="button" class="btn btn-ghost" id="btn-back-step" data-icon="arrow-left" data-i18n="common.previous">Précédent</button>
               <button type="button" class="btn btn-primary btn-icon-end" id="btn-send-letter" data-icon="arrow-right"><span data-i18n="wz.sendLetter">Envoyer la lettre</span></button>
             </div>
           </div>
 
-          <!-- Étape 15 : Bravo, puis par courriel ou par la poste -->
           <div class="result-stage" id="stage-send" hidden>
             <div class="done-panel" id="done-panel" tabindex="-1">
               <span class="done-check" aria-hidden="true"></span>
@@ -698,11 +674,9 @@
       </div>
     </div>
 
-    <!-- Lecture à voix haute et dictée : pastille flottante à côté de la colonne de gauche -->
     <button type="button" class="voice-pill" id="voice-toggle" aria-pressed="false" data-icon="mic"><span data-i18n="wz.voice">Lecture et dictée</span></button>
   </section>
 
-  <!-- LEGAL VIEW -->
   <section class="view" id="view-legal">
     <div class="container">
       <button class="back-link" data-goto="home" data-icon="arrow-left"><span data-i18n="common.back">Retour</span></button>
@@ -740,12 +714,11 @@
 <footer class="site-footer">
   <div class="container">
     <p data-i18n="footer.text">Aide aux locataires — pour les locataires de Montréal.</p>
-    <p class="footer-credit"><span data-i18n="footer.by">Conçu par</span> <a href="https://elvirac.ca/" target="_blank" rel="noopener">Elvira Carhuallanqui</a> <span data-i18n="footer.and">et</span> <a href="https://gabfortin.com" target="_blank" rel="noopener">Gabriel Fortin</a> · <a href="#" data-goto="legal" data-i18n="legal.privacy.title">Confidentialité</a> · v<span data-version>1.6.0</span></p>
+    <p class="footer-credit"><span data-i18n="footer.by">Conçu par</span> <a href="https://elvirac.ca/" target="_blank" rel="noopener">Elvira Carhuallanqui</a> <span data-i18n="footer.and">et</span> <a href="https://gabfortin.com" target="_blank" rel="noopener">Gabriel Fortin</a> · <a href="#" data-goto="legal" data-i18n="legal.privacy.title">Confidentialité</a> · v<span data-version>1.7.0</span></p>
     <button class="footer-link" data-goto="legal" data-i18n="footer.legal">À propos et avis légal</button>
   </div>
 </footer>
 
-<!-- À propos et avis légal : à lire et à accepter avant d'ouvrir le générateur, dans la langue du site (js/main.js) -->
 <dialog class="terms-dialog" id="terms-dialog" aria-labelledby="terms-title" aria-describedby="terms-instruction">
   <div class="terms-head">
     <div class="terms-head-text">
@@ -772,16 +745,15 @@
   <button type="button" class="terms-accept" id="terms-accept" disabled data-i18n="terms.accept">J'ai lu et j'accepte</button>
 </dialog>
 
-<!-- ?v= = version du site (version.txt), mis à jour à chaque commit par ~/Developer/outils/version.py. -->
-<script src="js/i18n.js?v=1.6.0"></script>
-<script src="js/letter.js?v=1.6.0"></script>
-<script src="js/lettre-traductions.js?v=1.6.0"></script>
-<script src="js/pdf.js?v=1.6.0"></script>
-<script src="js/main.js?v=1.6.0"></script>
-<script src="js/printmap.js?v=1.6.0"></script>
-<script src="js/speech.js?v=1.6.0"></script>
-<script src="js/dictation.js?v=1.6.0"></script>
-<script src="js/chargement.js?v=1.6.0"></script>
-<script src="js/scan.js?v=1.6.0"></script>
+<script src="js/i18n.js?v=1.7.0"></script>
+<script src="js/letter.js?v=1.7.0"></script>
+<script src="js/lettre-traductions.js?v=1.7.0"></script>
+<script src="js/pdf.js?v=1.7.0"></script>
+<script src="js/main.js?v=1.7.0"></script>
+<script src="js/printmap.js?v=1.7.0"></script>
+<script src="js/speech.js?v=1.7.0"></script>
+<script src="js/dictation.js?v=1.7.0"></script>
+<script src="js/chargement.js?v=1.7.0"></script>
+<script src="js/scan.js?v=1.7.0"></script>
 </body>
 </html>

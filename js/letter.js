@@ -1,15 +1,3 @@
-// Generates the tenant's letter: a formal "mise en demeure", or, when the landlord has not been
-// told about the problem yet, a first written notice ("avis") that asks for the correction.
-// IMPORTANT: the letter is written in the language of the lease (French or English),
-// regardless of the interface language the tenant used to fill in the form.
-//
-// generateLetter() returns a list of lines { text, kind } so that the screen (letterToHtml),
-// the copied text (letterToText) and the PDF (js/pdf.js) all use the same content:
-//   kind 'headline'  big centred capitals (MISE EN DEMEURE / SOUS TOUTES RÉSERVES)
-//   kind 'bold'      bold line (subject)
-//   kind 'sigline'   signature line
-//   kind 'esig'      name added by the electronic signature, in a handwriting font
-//   kind 'normal'    everything else
 
 const LETTER_TEXT = {
   fr: {
@@ -131,8 +119,6 @@ const LETTER_TEXT = {
     tenantNamePlaceholder: '[Your name]',
     tenantAddressPlaceholder: '[Address of the dwelling]',
     recipient: (name) => `To: ${name || '[Landlord name]'}`,
-    // Not "without prejudice": in English that phrase marks settlement talks that cannot be used
-    // as evidence, the opposite of a formal notice.
     headlines: ['FORMAL NOTICE (MISE EN DEMEURE)', 'UNDER RESERVE OF ALL RIGHTS'],
     subject: (isGrave) => `RE: FORMAL NOTICE — ${isGrave ? 'Disturbance of the peaceable enjoyment of the dwelling' : 'Failure to maintain / unsanitary dwelling'}`,
     subjectAvis: (isGrave) => `RE: Notice — ${isGrave ? 'Disturbance of the peaceable enjoyment of the dwelling' : 'Maintenance problem in the dwelling'}`,
@@ -172,9 +158,6 @@ const LETTER_TEXT = {
   },
 };
 
-// Langue de la lettre : celle du bail. `lang` sert seulement à LIRE la lettre dans la
-// langue de l'interface (traductions de js/lettre-traductions.js) : la lettre envoyée,
-// téléchargée et imprimée reste dans la langue du bail.
 function letterLang(data, lang) {
   return LETTER_TEXT[lang] || LETTER_TEXT[data.lease_lang] || LETTER_TEXT.fr;
 }
@@ -191,7 +174,6 @@ function letterToday(L) {
   return L.formatDate(now.getDate(), L.months[now.getMonth()], now.getFullYear());
 }
 
-// The tenant chose "No, help me write a first letter": a notice, not a formal demand.
 function isAvisLetter(data) {
   return data.informed === 'non_aide';
 }
@@ -221,7 +203,6 @@ function generateLetter(data, lang) {
   const add = (text = '', kind = 'normal') => lines.push({ text, kind });
   const bullets = (items) => items.forEach((item) => add(`- ${capitalize(item)}`));
 
-  // Header
   add(L.placeLine(city, letterToday(L)));
   add();
   add(data.tenant_name || L.tenantNamePlaceholder);
@@ -246,7 +227,6 @@ function generateLetter(data, lang) {
   add(L.intro(data.tenant_address, formatLetterDate(L, data.lease_date)));
   add();
 
-  // 1. The situation first
   const codes = isGrave ? (data.grave || []) : (data.issues || []);
   const labels = codes.map((code) => (isGrave ? L.grave : L.issues)[code]).filter(Boolean);
   add(L.situation(isGrave));
@@ -264,13 +244,11 @@ function generateLetter(data, lang) {
     add();
   }
 
-  // 2. "I informed you…" (only when the tenant already did)
   if (data.informed === 'oui') {
     add(L.informed(formatLetterDate(L, data.date_reported)));
     add();
   }
 
-  // 3. Harm caused by the situation
   const harms = (data.prejudices || []).map((code) => L.prejudice[code]).filter(Boolean);
   if (harms.length || data.prejudice_details) {
     add(L.prejudiceIntro);
@@ -283,7 +261,6 @@ function generateLetter(data, lang) {
     }
   }
 
-  // 4. Legal basis
   if (isGrave) {
     const law = [L.lawGrave];
     if (codes.includes('harcelement')) law.push(L.lawHarcelement);
@@ -294,7 +271,6 @@ function generateLetter(data, lang) {
   }
   add();
 
-  // 5. The demand (or request) and the deadline
   add(isAvis ? L.request(isGrave, days) : L.demand(isGrave, days));
   const asks = (data.demands || []).map((code) => L.demands[code]).filter(Boolean);
   if (data.demand_other) asks.push(data.demand_other);
@@ -306,7 +282,6 @@ function generateLetter(data, lang) {
   }
   add();
 
-  // 6. What happens next
   if (isAvis) {
     add(L.avisConfirm);
     add();
@@ -320,7 +295,6 @@ function generateLetter(data, lang) {
   add(tone[1]);
   add();
 
-  // Signature
   if (data.esign && data.tenant_name) add(data.tenant_name, 'esig');
   else add();
   add('_______________________________', 'sigline');
@@ -330,8 +304,6 @@ function generateLetter(data, lang) {
   return lines;
 }
 
-// Plain text (copy, email body, .txt fallback). The handwritten name is only a visual mark:
-// in plain text, the "Electronically signed: …" line below the signature line carries it.
 function letterToText(lines) {
   return lines.map((l) => (l.kind === 'esig' ? '' : l.text)).join('\n');
 }
@@ -340,12 +312,10 @@ function escapeHtml(s) {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-// HTML for the on-screen letter (inside a <pre>): one span per line, styled by kind.
 function letterToHtml(lines) {
   return lines.map((l) => {
     const text = escapeHtml(l.text);
     if (l.kind === 'normal') return `${text}\n`;
-    // Block-level lines (headline) already break the line: no extra newline after them.
     if (l.kind === 'headline') return `<span class="letter-${l.kind}">${text}</span>`;
     return `<span class="letter-${l.kind}">${text}</span>\n`;
   }).join('');

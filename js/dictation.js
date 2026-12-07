@@ -1,18 +1,13 @@
-// Voice dictation for the letter generator's text fields, using the browser's built-in speech
-// recognition (Chrome, Edge, Safari). The browser sends the audio to its vendor (Google, Microsoft
-// or Apple) to turn it into text, so the tenant is asked for consent before the first use.
-// Multiple-choice questions are not dictated: ticking a box is simpler and more reliable.
 
 (function () {
   const form = document.getElementById('letter-form');
   const root = document.documentElement;
   const hintButton = document.querySelector('.dictation-hint [data-i18n="dictation.hintButton"]');
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!Recognition) return; // e.g. Firefox: only the keyboard-dictation hint is shown
+  if (!Recognition) return;
 
   if (hintButton) hintButton.hidden = false;
 
-  // Interface language → recognition language (Montreal variants where they exist).
   const RECOGNITION_LANGS = {
     fr: 'fr-CA', en: 'en-CA', es: 'es-US', it: 'it-IT',
     ar: 'ar-SA', ht: 'ht-HT', pa: 'pa-IN', ur: 'ur-PK',
@@ -25,7 +20,7 @@
   };
 
   let consented = false;
-  let active = null; // { recognition, field, button, status }
+  let active = null;
 
   function lang() {
     return root.lang || 'fr';
@@ -60,14 +55,13 @@
   function start(field, button, status) {
     const wasActive = active && active.field === field;
     stop();
-    if (wasActive) return; // second click on the same microphone stops the dictation
+    if (wasActive) return;
 
     if (!consented) {
       if (!window.confirm(t('dictation.consent', lang()))) return;
       consented = true;
     }
 
-    // Don't let the microphone pick up the read-aloud voice.
     document.dispatchEvent(new CustomEvent('locataire:stop-speech'));
 
     const recognition = new Recognition();
@@ -76,7 +70,6 @@
     recognition.interimResults = true;
     recognition.continuous = multiline;
 
-    // Text fields are replaced by what is said; the description is appended to.
     const base = multiline && field.value.trim() ? `${field.value.trim()} ` : '';
     const session = { recognition, field, button, status };
     active = session;
@@ -110,7 +103,6 @@
     }
   }
 
-  // Adds a microphone button next to a text field, and a status line under it.
   function attachMic(field) {
     const row = document.createElement('span');
     row.className = 'input-row';
@@ -131,14 +123,13 @@
     row.insertAdjacentElement('afterend', status);
 
     button.addEventListener('click', (e) => {
-      e.preventDefault(); // don't focus or toggle the field the label belongs to
+      e.preventDefault();
       start(field, button, status);
     });
   }
 
   form.querySelectorAll('input[type="text"], input[type="tel"], textarea').forEach(attachMic);
 
-  // Stop when the context changes.
   document.addEventListener('locataire:stop-dictation', stop);
   document.getElementById('lang-select').addEventListener('change', stop);
   document.querySelectorAll('#btn-next, #btn-prev, #btn-generate, [data-goto], [data-view-link]').forEach((el) => {

@@ -1,5 +1,5 @@
 (function () {
-  const MAX_WORDS = 250; // description of the problem: one or two good paragraphs
+  const MAX_WORDS = 250;
   let currentLang = getSavedLanguage();
 
   const form = document.getElementById('letter-form');
@@ -13,9 +13,6 @@
   const steps = Array.from(form.querySelectorAll('.wizard-step'));
   let currentIndex = 0;
 
-  // ---------- View routing ----------
-  // Moves focus to the new view's heading so screen reader and keyboard users notice the
-  // navigation (the trigger element they just activated is now off-screen or gone).
   function focusHeading(el, preventScroll) {
     if (!el) return;
     el.setAttribute('tabindex', '-1');
@@ -37,13 +34,11 @@
     el.addEventListener('click', (e) => {
       e.preventDefault();
       const name = el.getAttribute('data-goto') || el.getAttribute('data-view-link');
-      // The generator opens only once « À propos et avis légal » has been read and accepted.
       if (name === 'wizard' && !termsAccepted()) openTerms(() => showView('wizard'));
       else showView(name);
     });
   });
 
-  // ---------- Language ----------
   function setLanguage(lang) {
     currentLang = lang;
     langSelect.value = lang;
@@ -54,8 +49,6 @@
   }
   langSelect.addEventListener('change', () => setLanguage(langSelect.value));
 
-  // ---------- « À propos et avis légal » : à lire et à accepter avant d'ouvrir le générateur ----------
-  // Shown in the language selected on the site at that moment (already applied by applyLanguage).
   const termsDialog = document.getElementById('terms-dialog');
   const termsBody = document.getElementById('terms-body');
   const termsAccept = document.getElementById('terms-accept');
@@ -67,7 +60,6 @@
       return false;
     }
   }
-  // The button is enabled once the text has been scrolled to the end (or fits without scrolling).
   function checkTermsScrolled() {
     if (termsBody.scrollTop + termsBody.clientHeight >= termsBody.scrollHeight - 8) {
       termsAccept.disabled = false;
@@ -84,27 +76,24 @@
   }
   termsBody.addEventListener('scroll', checkTermsScrolled);
   window.addEventListener('resize', () => termsDialog.open && checkTermsScrolled());
-  // Escape closes it without accepting: the person stays where they were.
   termsDialog.addEventListener('cancel', () => { afterTerms = null; });
   termsAccept.addEventListener('click', () => {
     try {
       localStorage.setItem('dat_terms', '1');
-    } catch (e) { /* storage unavailable: it will be asked again next visit */ }
+    } catch (e) {  }
     termsDialog.close();
     const next = afterTerms;
     afterTerms = null;
     if (next) next();
   });
 
-  // ---------- Voice features (read-aloud / dictation) ----------
-  // Off by default: a floating pill beside the form turns them on for those who want them.
   const voiceToggle = document.getElementById('voice-toggle');
   function setVoiceEnabled(enabled) {
     voiceToggle.setAttribute('aria-pressed', String(enabled));
     document.body.classList.toggle('voice-enabled', enabled);
     try {
       localStorage.setItem('dat_voice', enabled ? '1' : '0');
-    } catch (e) { /* storage unavailable, ignore */ }
+    } catch (e) {  }
     if (!enabled) {
       document.dispatchEvent(new CustomEvent('locataire:stop-speech'));
       document.dispatchEvent(new CustomEvent('locataire:stop-dictation'));
@@ -112,10 +101,8 @@
   }
   voiceToggle.addEventListener('click', () => setVoiceEnabled(voiceToggle.getAttribute('aria-pressed') !== 'true'));
 
-  // ---------- Answers that change what is shown ----------
   const value = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value;
 
-  // "No, help me write a first letter": a notice, not a formal demand.
   function letterKind() {
     return value('informed') === 'non_aide' ? 'avis' : 'med';
   }
@@ -144,12 +131,10 @@
   }
   form.addEventListener('change', updateConditional);
 
-  // Dates: no date after today (the problem can't have been noticed in the future).
   const today = new Date();
   const todayIso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   form.querySelectorAll('input[type="date"]').forEach((input) => { input.max = todayIso; });
 
-  // ---------- Description: word limit ----------
   const details = document.getElementById('issue_details');
   const wordCountEl = document.getElementById('word-count');
   function countWords(text) {
@@ -162,10 +147,8 @@
   }
   details.addEventListener('input', updateWordCount);
 
-  // ---------- Sidebar: information and legal basis of the current step ----------
-  // Après les 13 questions : étape 14 « Votre lettre » et étape 15 « Envoi » (hors du formulaire).
   const RESULT_STAGES = ['letter', 'send'];
-  let resultStage = null; // null pendant les questions
+  let resultStage = null;
 
   function updateAside() {
     const id = resultStage || steps[currentIndex].getAttribute('data-step-id');
@@ -177,7 +160,6 @@
     });
   }
 
-  // ---------- Wizard navigation ----------
   function updateProgress() {
     const total = steps.length + RESULT_STAGES.length;
     const n = resultStage ? steps.length + RESULT_STAGES.indexOf(resultStage) + 1 : currentIndex + 1;
@@ -254,7 +236,6 @@
     if (currentIndex > 0) goToStep(currentIndex - 1, true);
   });
 
-  // ---------- Letter generation ----------
   function collectFormData() {
     const fd = new FormData(form);
     const text = (name) => (fd.get(name) || '').trim();
@@ -288,11 +269,9 @@
 
   let lastLetterData = null;
   let letterLines = [];
-  let letterPdf = null; // Promise of the PDF Blob (null if it could not be built)
+  let letterPdf = null;
   const emailNote = document.getElementById('email-note');
 
-  // Lettre affichée : dans la langue du bail (« lease », celle qui est envoyée) ou, pour la
-  // lire seulement, dans la langue de l'interface (« mine », js/lettre-traductions.js).
   let letterView = 'lease';
   const RTL = ['ar', 'ur'];
   const viewBox = document.getElementById('letter-view');
@@ -326,12 +305,10 @@
   viewMine.addEventListener('click', () => { letterView = 'mine'; showLetter(); });
 
   function renderLetter() {
-    // Signature électronique : choisie à l'étape 13 (case « J'accepte de signer électroniquement »).
-    // letterLines : toujours la lettre dans la langue du bail (PDF, courriel, impression).
     letterLines = generateLetter(lastLetterData);
     showLetter();
     letterPdf = null;
-    getLetterPdf().catch(() => {}); // créé tout de suite : le PDF est prêt quand on clique sur Envoyer ou Télécharger
+    getLetterPdf().catch(() => {});
   }
 
   btnGenerate.addEventListener('click', () => {
@@ -343,21 +320,19 @@
     letterResult.hidden = false;
     try {
       localStorage.setItem('dat_draft', JSON.stringify(lastLetterData));
-    } catch (e) { /* storage unavailable, ignore */ }
+    } catch (e) {  }
     showStage('letter');
   });
 
-  // Étape 14 (la lettre) ou 15 (envoi : Bravo, par courriel, par la poste).
   function showStage(name) {
     resultStage = name;
     document.getElementById('stage-letter').hidden = name !== 'letter';
     document.getElementById('stage-send').hidden = name !== 'send';
     updateProgress();
     updateAside();
-    // « Bravo » animé en haut de chaque étape (14 : relire la lettre ; 15 : l'envoyer)
     const panel = document.getElementById(name === 'letter' ? 'ready-panel' : 'done-panel');
     panel.classList.remove('celebrate');
-    void panel.offsetWidth; // restart the animation
+    void panel.offsetWidth;
     panel.classList.add('celebrate');
     focusHeading(document.getElementById(name === 'letter' ? 'letter-title' : 'send-title'), true);
     document.querySelector('.wizard-layout').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -365,8 +340,6 @@
   document.getElementById('btn-send-letter').addEventListener('click', () => showStage('send'));
   document.getElementById('btn-back-letter').addEventListener('click', () => showStage('letter'));
 
-  // « Précédent » à l'étape 14 : retour à la dernière question (13 : ton et signature),
-  // d'où le bouton « Précédent » du formulaire remonte aux autres étapes.
   document.getElementById('btn-back-step').addEventListener('click', () => {
     letterResult.hidden = true;
     form.hidden = false;
@@ -379,12 +352,8 @@
     goToStep(0, true);
   });
 
-  // ---------- Result actions ----------
-  // Nom du fichier selon le type de lettre : « avis » (première lettre) ou mise en demeure.
   const pdfName = () => (isAvisLetter(lastLetterData || {}) ? 'avis-au-locateur.pdf' : 'mise-en-demeure.pdf');
 
-  // Le PDF est créé dans le navigateur (jsPDF chargé à la demande). Un échec n'est pas gardé en
-  // mémoire : un nouvel essai est fait (ex. connexion coupée pendant le chargement de jsPDF).
   function getLetterPdf() {
     if (!letterPdf) {
       letterPdf = buildLetterPdf(letterLines, letterEmailSubject(lastLetterData || {})).catch((e) => {
@@ -424,16 +393,12 @@
     pdfError.hidden = true;
     const file = await getPdfFile();
     if (!file) {
-      pdfError.hidden = false; // jamais de .txt à la place : la personne réessaie
+      pdfError.hidden = false;
       return;
     }
     telecharger(file);
   });
 
-  // La lettre part TOUJOURS en PDF (jamais en texte ni en .txt) : le PDF est téléchargé, puis le
-  // client de courriel s'ouvre directement (lien mailto:) avec l'objet et le message ; la personne
-  // y joint le PDF. Un lien mailto: ne peut pas joindre de fichier lui-même. Le menu de partage
-  // du système (navigator.share) n'est pas utilisé : il n'ouvre pas directement le courriel.
   document.getElementById('btn-email').addEventListener('click', async () => {
     pdfError.hidden = true;
     emailNote.hidden = true;
@@ -448,10 +413,9 @@
     telecharger(file);
     emailNote.hidden = false;
     const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
-    setTimeout(() => { window.location.href = mailto; }, 400); // laisser partir le téléchargement
+    setTimeout(() => { window.location.href = mailto; }, 400);
   });
 
-  // Impression : toujours la lettre dans la langue du bail, même si la traduction est affichée.
   document.getElementById('btn-print').addEventListener('click', () => {
     const vue = letterView;
     if (vue !== 'lease') { letterView = 'lease'; showLetter(); }
@@ -459,18 +423,15 @@
     if (vue !== 'lease') { letterView = vue; showLetter(); }
   });
 
-  // ---------- Read aloud: what the tenant wrote, and the letter ----------
   document.getElementById('btn-read-details').addEventListener('click', (e) => {
     if (window.locataireSpeech) window.locataireSpeech.speakText(details.value, currentLang, e.currentTarget);
   });
   document.getElementById('btn-read-letter').addEventListener('click', (e) => {
     if (window.locataireSpeech) {
-      // La version affichée : la lettre (langue du bail) ou sa traduction
       window.locataireSpeech.speakText(letterToText(shownLines()), shownLang(), e.currentTarget);
     }
   });
 
-  // ---------- Draft restore ----------
   const ARRAY_FIELDS = { issues: 'issue', grave: 'grave', prejudices: 'prejudice', demands: 'demand' };
   function restoreDraft() {
     try {
@@ -497,10 +458,9 @@
       });
       if (data.demand_other) document.getElementById('demand-autre').checked = true;
       form.querySelector('[name="esign"]').checked = data.esign === true;
-    } catch (e) { /* ignore malformed draft */ }
+    } catch (e) {  }
   }
 
-  // ---------- Init ----------
   setLanguage(currentLang);
   try {
     setVoiceEnabled(localStorage.getItem('dat_voice') === '1');

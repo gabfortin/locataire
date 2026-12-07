@@ -1,23 +1,10 @@
-// Lecteur de bail : une photo de la première page du bail (formulaire obligatoire du TAL) est lue
-// sur l'appareil avec Tesseract.js (reconnaissance de texte en WebAssembly, js/vendor/tesseract/).
-// La photo n'est envoyée nulle part : la bibliothèque et les données de langue viennent de ce site.
-// Le texte reconnu sert à pré-remplir le nom et l'adresse du locataire, l'adresse du logement et
-// les coordonnées du locateur ; la personne vérifie et corrige chaque champ.
-//
-// Sections du bail utilisées (français / anglais) :
-//   A « Entre le locateur » / « Between the lessor »  → nom et adresse du locateur
-//     « Et le locataire » / « And the lessee »        → nom (et courriel, téléphone) du locataire
-//   B « Description et destination du logement »     → adresse du logement, ville, code postal
 
 (function () {
   const VENDOR = 'js/vendor/tesseract/';
-  const MAX_SIDE = 2400; // px : assez pour un formulaire, sans ralentir les téléphones
-
-  // ---------- Analyse du texte reconnu (fonction pure, testable) ----------
+  const MAX_SIDE = 2400;
 
   const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 
-  // Libellés imprimés sur le formulaire, retirés des lignes avant de chercher les valeurs.
   const LABELS = [
     'ECRIRE LISIBLEMENT', 'PRINT IN BLOCK LETTERS', 'ENTRE LE LOCATEUR', 'BETWEEN THE LESSOR',
     'ET LE LOCATAIRE', 'ET LES LOCATAIRES', 'AND THE LESSEE', 'AND THE LESSEES',
@@ -33,8 +20,6 @@
   const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
   const STREET = /^\s*(\d{1,6}[A-Z]?)\b[\s,.-]+(.*[A-ZÀ-Ÿ]{2,}.*)$/i;
 
-  // Code postal canadien : lettre-chiffre-lettre chiffre-lettre-chiffre. La reconnaissance confond
-  // souvent les deux (« L » lu « 1 », « J » lu « 3 », « O » lu « 0 ») : on corrige selon la position.
   const TO_LETTER = { 0: 'O', 1: 'L', 2: 'Z', 3: 'J', 4: 'A', 5: 'S', 6: 'G', 7: 'T', 8: 'B' };
   const TO_DIGIT = { O: '0', Q: '0', D: '0', I: '1', L: '1', '|': '1', Z: '2', S: '5', B: '8', G: '6', A: '4', T: '7' };
   function findPostal(foldedLine) {
@@ -45,7 +30,6 @@
     while ((m = re.exec(foldedLine))) {
       const chars = (m[2] + m[3]).split('').map((c, i) => (i % 2 === 0 ? (TO_LETTER[c] || c) : (TO_DIGIT[c] || c)));
       const fixed = chars.join('');
-      // Le Québec commence par G, H ou J ; on exige au moins 4 caractères déjà bien placés.
       const ok = chars.filter((c, i) => (i % 2 === 0 ? /[A-Z]/ : /\d/).test((m[2] + m[3])[i])).length;
       if (/^[GHJ]/.test(fixed) && ok >= 4 && POSTAL.test(fixed)) {
         return { code: `${fixed.slice(0, 3)} ${fixed.slice(3)}`, raw: m[0].replace(/^[^A-Z0-9]/, '') };
@@ -59,7 +43,6 @@
     const folded = () => fold(out);
     LABELS.forEach((label) => {
       let idx;
-      // Retire chaque occurrence du libellé (comparaison sans accents ni casse, mots entiers).
       while ((idx = folded().search(new RegExp('(^|[\\s:])' + label.replace(/[.()]/g, '\\$&') + '(?=$|[\\s:.,])'))) !== -1) {
         const start = idx + (folded()[idx].match(/[\s:]/) ? 1 : 0);
         out = out.slice(0, start) + ' ' + out.slice(start + label.length);
@@ -79,13 +62,12 @@
     return best;
   }
 
-  // « 3725 avenue Laval 3 » → « 3725, avenue Laval, app. 3 » (dernier nombre seul = appartement).
   function formatAddress(line) {
     const clean = line.replace(/\s{2,}/g, ' ').replace(/\s+,/g, ',');
     const m = clean.match(/^(\d{1,6}[A-Z]?)[\s,]+(.+?)[\s,]+(?:(?:APP|APT|APPARTEMENT|APARTMENT|UNIT|BUREAU|SUITE)\.?\s*)?#?(\d{1,5}[A-Z]?)$/i);
     if (m && /[A-Za-zÀ-ÿ]{2,}/.test(m[2])) {
       const en = document.querySelector('input[name="lease_lang"][value="en"]');
-      const app = en && en.checked ? 'apt.' : 'app.'; // abréviation dans la langue du bail
+      const app = en && en.checked ? 'apt.' : 'app.';
       return `${m[1]}, ${m[2]}, ${app} ${m[3]}`;
     }
     const n = clean.match(/^(\d{1,6}[A-Z]?)[\s,]+(.+)$/);
@@ -103,7 +85,6 @@
       const postal = !STREET.test(noEmail.trim()) && findPostal(fold(noEmail));
       if (postal && !result.postal) {
         result.postal = postal.code;
-        // La ville est sur la même ligne, juste avant le code postal.
         const before = stripLabels(noEmail.slice(0, fold(noEmail).indexOf(postal.raw))).replace(/[\d,;]+$/, '').trim();
         if (/^[A-Za-zÀ-ÿ' .-]{2,40}$/.test(before) && !NOISE.test(fold(before))) result.city = before;
         return;
@@ -113,7 +94,6 @@
         result.phone = `${phone[1]} ${phone[2]}-${phone[3]}`;
         return;
       }
-      // Ligne d'adresse : on la garde telle quelle (« rue », « avenue » font partie de la valeur).
       const rawLine = noEmail.replace(/^[\s:;,.|_-]+|[\s:;,|_-]+$/g, '').trim();
       if (!result.address && STREET.test(rawLine) && !PHONE.test(rawLine.replace(/\s/g, ''))) {
         result.address = formatAddress(rawLine);
@@ -146,12 +126,9 @@
     };
   }
 
-  // Langue du bail d'après les mots imprimés sur le formulaire (le TAL publie une version française
-  // et une version anglaise). Renvoie 'fr', 'en' ou null si le texte ne permet pas de trancher.
   const FR_WORDS = /\b(LOCATEUR|LOCATAIRES?|BAIL|LOGEMENT|ENTRE LE|ECRIRE LISIBLEMENT|MUNICIPALITE|CODE POSTAL|DUREE|LOYER|ADRESSE COURRIEL|DEPENDANCES)\b/g;
   const EN_WORDS = /\b(LESSOR|LESSEES?|LEASE|DWELLING|BETWEEN THE|PRINT IN BLOCK|MUNICIPALITY|POSTAL CODE|TERM OF|RENT|EMAIL ADDRESS|DEPENDENCIES)\b/g;
   function detectLeaseLang(text) {
-    // Le nom du Tribunal est en français sur les deux versions du formulaire : on ne le compte pas.
     const f = fold(text).replace(/TRIBUNAL ADMINISTRATIF DU LOGEMENT|REGIE DU LOGEMENT/g, ' ');
     const fr = (f.match(FR_WORDS) || []).length;
     const en = (f.match(EN_WORDS) || []).length;
@@ -160,12 +137,9 @@
     return null;
   }
 
-  window.locataireParseLease = parseLease; // pour les tests
+  window.locataireParseLease = parseLease;
   window.locataireDetectLeaseLang = detectLeaseLang;
 
-  // ---------- Interface ----------
-
-  // Un encadré à l'étape 4 (locataire) et un à l'étape 6 (locateur) : une seule photo remplit les deux.
   const boxes = document.querySelectorAll('.scan-box');
   if (!boxes.length) return;
   let busy = false;
@@ -194,7 +168,6 @@
     });
   }
 
-  // Photo → canevas en niveaux de gris, côté le plus long ramené à MAX_SIDE.
   async function toCanvas(file) {
     const url = URL.createObjectURL(file);
     try {
@@ -222,10 +195,6 @@
     return checked && checked.value === 'en' ? 'eng' : 'fra';
   }
 
-  // Les champs de l'étape où l'on a pris la photo et des étapes suivantes sont toujours remplis
-  // (photo à l'étape 4 → étapes 4, 5 et 6 remplies directement). Ceux des étapes déjà passées
-  // (photo prise à l'étape 6 → étapes 4 et 5) seulement s'ils sont vides ou à leur valeur par
-  // défaut (ex. « Montréal »), pour ne pas écraser ce que la personne a déjà vérifié.
   function stepIndex(el) {
     const all = [...document.querySelectorAll('.wizard-step')];
     return all.indexOf(el && el.closest('.wizard-step'));
@@ -237,8 +206,6 @@
     if (earlier && el.value.trim() && el.value !== el.defaultValue) return;
     if (el.type === 'email' && !EMAIL.test(value)) return;
     el.value = value;
-    // Prévenir le reste de l'application (brouillon, validation), puis teinter le champ
-    // jusqu'à ce que la personne le modifie.
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
     el.classList.add('autofilled');
@@ -263,8 +230,6 @@
     return filled;
   }
 
-  // Avertir si la langue lue sur le bail n'est pas celle choisie à l'étape 3 (la lettre est rédigée
-  // dans la langue du bail), avec un bouton pour corriger le choix.
   function checkLeaseLang(box, found) {
     const warn = box.querySelector('.scan-lang');
     warn.hidden = true;
@@ -287,8 +252,6 @@
     warn.hidden = false;
   }
 
-  // Animation d'attente (base commune js/chargement.js, scène css/chargement-scanner.css) :
-  // le faisceau balaie le bail, les lignes lues se surlignent avec la vraie progression.
   const SCENE_SCANNER = '<span class="l-page"><i class="l-titre"></i><i class="l-ligne l-1"></i><i class="l-ligne l-2"></i>' +
     '<i class="l-ligne l-3"></i><i class="l-ligne l-4"></i><i class="l-ligne l-5"></i><i class="l-ligne l-6"></i>' +
     '<i class="l-ligne l-7"></i></span><span class="l-faisceau"></span><span class="l-loupe"></span>';
@@ -298,7 +261,7 @@
     busy = true;
     box.classList.add('busy');
     const status = box.querySelector('.scan-status');
-    status.hidden = true;                       // la carte d'attente porte le texte (role="status")
+    status.hidden = true;
     const attente = window.Chargement && Chargement.creer({
       scene: SCENE_SCANNER, classe: 'ch-scanner', mode: 'dans', cible: status.parentNode, progres: true, delai: 0,
       titre: tr('scan.loading'),

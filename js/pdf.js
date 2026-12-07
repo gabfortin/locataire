@@ -1,15 +1,8 @@
-// Builds a PDF of the generated letter, entirely in the browser (the letter never leaves the device).
-// jsPDF is vendored in js/vendor and only loaded the first time a PDF is needed.
-// The letter is only ever in French or English, which the built-in Times font covers (accents,
-// guillemets, dashes). The handwriting font of the electronic signature (Great Vibes, SIL OFL,
-// fonts/GreatVibes-Regular.ttf, reduced to Latin characters) is only fetched when it is used.
-//
-// Input: the lines from generateLetter() (js/letter.js), each { text, kind }.
 
 (function () {
   const JSPDF_SRC = 'js/vendor/jspdf.umd.min.js';
   const SIGNATURE_FONT_SRC = 'fonts/GreatVibes-Regular.ttf';
-  const PAGE = { format: 'letter', margin: 72, fontSize: 12, lineHeight: 1.45 }; // points (1/72 in)
+  const PAGE = { format: 'letter', margin: 72, fontSize: 12, lineHeight: 1.45 };
   const HEADLINE_SIZE = 15;
   const SIGNATURE_SIZE = 26;
 
@@ -32,7 +25,6 @@
     return jsPdfPromise;
   }
 
-  // Base64 of the signature font, as jsPDF's virtual file system expects it.
   function loadSignatureFont() {
     if (!signatureFontPromise) {
       signatureFontPromise = fetch(SIGNATURE_FONT_SRC)
@@ -47,7 +39,7 @@
         })
         .catch(() => {
           signatureFontPromise = null;
-          return null; // the PDF is still built, with the name in the regular font
+          return null;
         });
     }
     return signatureFontPromise;
@@ -94,7 +86,7 @@
         newPageIfNeeded(size * 1.2 + PAGE.fontSize * PAGE.lineHeight * 2);
         doc.setFont(signatureFont ? 'GreatVibes' : 'times', signatureFont ? 'normal' : 'italic');
         doc.setFontSize(size);
-        y += size * 0.35; // room for the tall handwritten letters above the line
+        y += size * 0.35;
         doc.text(text, PAGE.margin + 6, y);
         y += PAGE.fontSize * 0.6;
         return;
@@ -103,7 +95,6 @@
       doc.setFont('times', kind === 'bold' ? 'bold' : 'normal');
       doc.setFontSize(PAGE.fontSize);
       const step = PAGE.fontSize * PAGE.lineHeight;
-      // An empty line still takes vertical space (paragraph break).
       const wrapped = text.trim() ? doc.splitTextToSize(text, width) : [''];
       wrapped.forEach((part) => {
         newPageIfNeeded(step);
